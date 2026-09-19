@@ -1,0 +1,37 @@
+DASHBOARD HOKIJITU — PENAMBAHAN DUKUNGAN HP
+
+Pemasangan pada project Vercel yang sudah dipakai:
+1. Ekstrak ZIP ini.
+2. Ganti index.html di repository dengan index.html dari paket ini.
+3. Tambahkan mobile.css dan mobile.js di folder yang sama dengan index.html.
+4. Commit changes dan tunggu deployment Vercel selesai.
+5. Buka alamat dashboard dari Chrome Android atau Safari iPhone.
+   Jika tampilan lama masih muncul, muat ulang halaman.
+
+Pemakaian:
+- Ketuk tombol menu kiri atas untuk pindah halaman.
+- Geser tabel ke kiri/kanan untuk melihat kolom lain.
+- Ketuk ikon salin untuk menyalin ID/password/alamat.
+- Pada HP, Buka Semua Link / Buka Semua Sistem menampilkan daftar.
+  Ketuk satu link, lalu kembali ke dashboard untuk membuka yang berikutnya.
+- Desktop tetap memakai alur buka link semula.
+- Opsional: tambahkan dashboard ke layar utama melalui menu browser.
+
+Yang dipertahankan:
+Script utama inline, seluruh URL shortcut, API data-login.js, konfigurasi
+Vercel, manifest, logo, dan favicon. Tidak perlu mengganti Environment
+Variables project yang sudah berjalan.
+
+Perubahan:
+Tambahan mobile.css dan mobile.js; index.html hanya menautkan kedua file
+tersebut dan menyesuaikan viewport agar zoom serta safe area HP didukung.
+Tidak ada aplikasi APK/iOS baru. Dashboard tetap dibuka melalui browser.
+Koneksi internet dan hosting/API yang aktif tetap diperlukan.
+Tampilan situs tujuan link mengikuti situs masing-masing.
+
+Pemeriksaan:
+Sintaks JavaScript valid dan script inline asli identik dengan ZIP awal.
+File asli selain index.html identik. Pemeriksaan otomatis browser dan uji
+langsung Android/iPhone belum dilakukan karena runtime browser pengujian
+tidak tersedia. Coba menu, pencarian, salin, tampil/sembunyikan password,
+scroll tabel, dan buka link setelah deployment, memakai data asli Anda.

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>​𝐇𝐎𝐊𝐈𝐉𝐈𝐓𝐔 • 𝐌𝐘 𝐖𝐎𝐑𝐊𝐒𝐏𝐀𝐂𝐄</title>
   <meta name="description" content="Dashboard internal HOKIJITU dengan Data Login langsung dari Google Spreadsheet.">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -2083,6 +2083,7 @@ body.login-mode .page-footer {
   }
 }
 </style>
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
   <main class="app-shell">
@@ -2453,5 +2454,6 @@ body.login-mode .page-footer {
     setInterval(() => { if (activeCategory === 'login' && !loginLoading) loadLoginData(); }, 300000);
     setTimeout(() => { document.getElementById('intro').classList.remove('intro-visible'); document.getElementById('intro').setAttribute('aria-hidden', 'true'); }, 1350);
   </script>
+  <script src="mobile.js"></script>
 </body>
 </html>

@@ -2314,8 +2314,8 @@ XPay2070551817786913600828"></textarea>
     const categories = [
       { id: 'dashboard', label: 'Dashboard', caption: 'Semua akses', icon: 'fa-house' },
       { id: 'login', label: 'Data Login', caption: 'Akun dari Sheets', icon: 'fa-key' },
-      { id: 'data', label: 'Data & Akun', caption: '3 shortcut', icon: 'fa-address-card' },
-      { id: 'operations', label: 'Operasional', caption: '5 shortcut', icon: 'fa-building-shield' },
+      { id: 'data', label: 'Docs & PK', caption: '3 shortcut', icon: 'fa-address-card' },
+      { id: 'operations', label: 'Operasional', caption: '10 shortcut', icon: 'fa-building-shield' },
       { id: 'validation', label: 'Validasi', caption: '3 shortcut', icon: 'fa-shield-halved' },
       { id: 'harian-to', label: 'Harian TO', caption: 'Rekap 22 pasaran', icon: 'fa-calculator' },
       { id: 'qris-selisih', label: 'Qris Selisih', caption: 'Crosscheck deposit', icon: 'fa-code-compare' },
@@ -2323,9 +2323,13 @@ XPay2070551817786913600828"></textarea>
 
     // Ubah openMode menjadi 'tab' atau 'window' pada shortcut yang diinginkan.
     const shortcuts = [
+      { id:'docs-pribadi', title:'Docs Pribadi', description:'Spreadsheet dan dokumentasi pribadi.', category:'data', icon:'fa-file-excel', openMode:'tab', href:'https://docs.google.com/spreadsheets/d/1CsrfQgVWh9acIhZP6Rs1x7uPViTBBsrnt4Bu9fP0sSY/edit?gid=2112344855#gid=2112344855' },
       { id:'pribadi', title:'Pribadi', description:'Akses data pribadi dan catatan utama.', category:'data', icon:'fa-user', openMode:'tab', href:'https://script.google.com/macros/s/AKfycbzEPeC9lu8ebR-M-ENS7IIK_pG9shTwX_-FXg8_FUfcLguF6NxKJQoZgE_T-doOHeEiEA/exec' },
       { id:'pk-kerja', title:'PK Kerja', description:'Panel kebutuhan dan pencatatan kerja.', category:'data', icon:'fa-briefcase', openMode:'tab', href:'https://script.google.com/macros/s/AKfycbxvHON6knXQHxkori6hEQdArNcLmEQwAskXIUNuR795ffB8ZemA_dwSHqF_a3KQXAUD/exec' },
-      { id:'docs-pribadi', title:'Docs Pribadi', description:'Spreadsheet dan dokumentasi pribadi.', category:'data', icon:'fa-file-excel', openMode:'tab', href:'https://docs.google.com/spreadsheets/d/1CsrfQgVWh9acIhZP6Rs1x7uPViTBBsrnt4Bu9fP0sSY/edit?gid=2112344855#gid=2112344855' },
+      { id:'result-check', title:'Result Check', description:'Dashboard Result Check.', category:'operations', icon:'fa-check-circle', openMode:'tab', href:'https://result-pasaran-hokijitu.vercel.app/' },
+      { id:'team-chat', title:'Team Chat', description:'Group Chat Team', category:'operations', icon:'fa-comments', openMode:'tab', href:'https://rekanchat.zonabersama.com/' },
+      { id:'lacak_livecam', title:'Lacak LiveCam', description:'Lacak LiveCam SMB.', category:'operations', icon:'fa-broadcast-tower', openMode:'tab', href:'https://lacaklive.smbservice.xyz/' },
+      { id:'report_wd_dp_pending', title:'Report WD/DP Pending', description:'Dashboard DP WD Pending.', category:'operations', icon:'fa-hourglass-half', openMode:'tab', href:'https://qp-dashboard.com/' },
       { id:'izin-keluar', title:'Izin Keluar', description:'Akses operasional untuk pengajuan izin.', category:'operations', icon:'fa-door-open', openMode:'tab', href:'https://opshokijitu.site/' },
       { id:'report-wd', title:'Report WD Pending', description:'Pantau dan tindak lanjuti laporan pending.', category:'operations', icon:'fa-clock-rotate-left', openMode:'tab', href:'https://report-wd-pending-six.vercel.app/' },
       { id:'validasi-depo-wd', title:'Validasi Depo / WD', description:'Spreadsheet pusat antrean validasi.', category:'validation', icon:'fa-hourglass-half', openMode:'window', href:'https://docs.google.com/spreadsheets/d/1fNS07Y2PBKSlku5te56L1hk9f4p9RsYZW7S9mKo2h8I/edit?gid=60438600#gid=60438600' },
@@ -2333,9 +2337,8 @@ XPay2070551817786913600828"></textarea>
       { id:'validasi-wd', title:'Validasi WD', description:'Pemeriksaan dan validasi transaksi withdraw.', category:'validation', icon:'fa-circle-check', openMode:'window', href:'https://validasi-coin-wd.vercel.app/' },
       { id:'all-bank-situs', title:'All Bank Situs', description:'Data All Bank Situs.', category:'operations', icon:'fa-solid fa-building-columns', openMode:'tab', href:'https://rekening-hokijitu.vercel.app/' },
       { id:'pinjam-dana', title:'Pinjam Dana', description:'Tools pencatatan pinjaman dana.', category:'operations', icon:'fa-coins', openMode:'tab', href:'https://pinjam-dana.vercel.app/' },
-	  { id:'check-parlay', title:'Check Parlay', description:'Check bettingan parlay.', category:'operations', icon:'fa-solid fa-football', openMode:'tab', href:'https://check-parlay.vercel.app/' },
+	    { id:'check-parlay', title:'Check Parlay', description:'Check bettingan parlay.', category:'operations', icon:'fa-solid fa-football', openMode:'tab', href:'https://check-parlay.vercel.app/' },
       { id:'prediksi', title:'Prediksi', description:'Panel analisis dan data prediksi.', category:'operations', icon:'fa-chart-line', openMode:'tab', href:'https://script.google.com/macros/s/AKfycbyY7YC9DfMA51NPQC72QUcQLh6Sph513Vm4XO4NQQtjDs5MYbAOtPQVyJcqqOFxubq9/exec' },
-	  { id:'selisih-minera', title:'Selisih Minera', description:'Kalkulator selisih dan konversi Minera.', category:'operations', icon:'fa-calculator', openMode:'tab', href:'https://convert-minera.vercel.app/' },
     ];
 
     let activeCategory = 'login';

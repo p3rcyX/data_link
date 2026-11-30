@@ -1,0 +1,36 @@
+/* Styles are restricted to Harian TO. Original dashboard CSS is unchanged. */
+body.harian-to-mode .welcome-panel,
+body.harian-to-mode .search-box { display: none; }
+body.harian-to-mode .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+#harianTOSection { margin-top: 0; min-width: 0; max-width: 100%; }
+#harianTOSection .section-heading h2 { font-size: 28px; }
+#harianTOSection .hto-panel { min-width: 0; max-width: 100%; padding: 20px; margin-bottom: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+#harianTOSection label { display: block; font-weight: 600; margin-bottom: 10px; }
+#harianTOSection textarea { display: block; width: 100%; min-width: 0; height: 220px; resize: vertical; padding: 13px; color: var(--text); background: rgba(0,0,0,.32); border: 1px solid var(--line); border-radius: 9px; font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre; overflow: auto; }
+#harianTOSection textarea::placeholder { color: var(--muted); }
+#harianTOSection .hto-hint { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 10px 0; }
+#harianTOSection .hto-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+#harianTOSection button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 9px; font-size: 14px; font-weight: 700; border: 1px solid var(--line); }
+#harianTOSection .hto-primary { background: linear-gradient(135deg,var(--champagne),var(--gold)); color: #15110a; }
+#harianTOSection .hto-secondary { background: var(--panel-soft); color: var(--champagne); }
+#harianTOSection button:hover { filter: brightness(1.12); }
+#harianTOSection :is(button,textarea,.hto-tablewrap):focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+#harianTOSection .hto-resulthead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+#harianTOSection h3 { font: 500 22px/1.2 Georgia,serif; margin: 0; color: var(--champagne); }
+#harianTOSection .hto-tablewrap { width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; scrollbar-color: var(--gold) var(--ink); -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+#harianTOSection .hto-tablewrap::-webkit-scrollbar { height: 10px; }
+#harianTOSection table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+#harianTOSection th, #harianTOSection td { padding: 14px 18px; white-space: nowrap; text-align: center; border-right: 1px solid var(--line); }
+#harianTOSection th { color: var(--champagne); background: rgba(212,175,55,.10); border-bottom: 1px solid var(--line); }
+#harianTOSection td { font-weight: 600; }
+#harianTOSection th:last-child, #harianTOSection td:last-child { border-right: 0; }
+#hto-status, #hto-copyStatus { color: #8cdbac; font-size: 14px; margin: 12px 0 0; overflow-wrap: anywhere; }
+#hto-status:empty, #hto-copyStatus:empty { display: none; }
+#hto-status.error { color: #ff9e98; }
+#harianTOSection #hto-manual { height: 75px; margin-top: 10px; }
+@media (max-width: 820px) {
+  body.harian-to-mode .topbar { grid-template-columns: minmax(0, 1fr); }
+  #harianTOSection .hto-panel { padding: 14px; }
+  #harianTOSection textarea { font-size: 16px; }
+  #harianTOSection .section-heading h2 { font-size: 24px; }
+}

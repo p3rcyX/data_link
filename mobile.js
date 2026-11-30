@@ -79,9 +79,4 @@
   }
   const originalShortcut = openShortcut;
   openShortcut = function(item) { if (mobile() && item.urls) chooseLinks([item]); else originalShortcut(item); };
-  document.getElementById('openVisible').addEventListener('click', event => {
-    if (mobile() && activeCategory === 'dashboard') {
-      event.stopImmediatePropagation(); chooseLinks(visibleShortcuts);
-    }
-  }, true);
 })();

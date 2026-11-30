@@ -2104,6 +2104,19 @@ body.harian-to-mode .topbar {
 #harianTOSection .section-heading p {
   margin-top: 0;
 }
+
+/* Header kategori shortcut: judul utama cukup di topbar. */
+#welcomePanel[hidden] + #shortcutSection {
+  margin-top: 0;
+}
+#welcomePanel[hidden] + #shortcutSection .section-heading {
+  align-items: center;
+  margin-bottom: 12px;
+}
+#welcomePanel[hidden] + #shortcutSection .section-heading .section-kicker,
+#welcomePanel[hidden] + #shortcutSection .section-heading p {
+  display: none;
+}
 </style>
   <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="harian-to/style.css">
@@ -2145,10 +2158,6 @@ body.harian-to-mode .topbar {
           <span class="eyebrow" id="welcomeEyebrow"><i class="fa-solid fa-torii-gate"></i> TOKYO MIDNIGHT GOLD</span>
           <h2 id="welcomeTitle">Selamat datang, <em>Dhika.</em></h2>
           <p id="welcomeDescription"><span id="liveDate">Memuat tanggal</span>. Semua akses kerja penting berada dalam satu dashboard yang cepat dan terorganisir.</p>
-        </div>
-        <div class="welcome-actions">
-          <button type="button" class="primary-action" id="openVisible"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Buka Semua Link</span></button>
-          <span id="activeCount">12 shortcut aktif</span>
         </div>
         <div class="japan-seal" aria-hidden="true"><span id="sealText">東京</span><small id="sealLabel">OPS</small></div>
       </section>
@@ -2441,10 +2450,7 @@ XPay2070551817786913600828"></textarea>
       const current = categories.find(item => item.id === activeCategory);
       document.getElementById('pageTitle').textContent = current.label;
       document.getElementById('sectionTitle').textContent = query ? 'Hasil untuk “' + query + '”' : current.label;
-      document.getElementById('activeCount').textContent = visibleShortcuts.length + ' shortcut aktif';
-      document.getElementById('openVisible').hidden = activeCategory !== 'dashboard';
-      document.querySelector('#openVisible span').textContent = 'Buka Semua Link';
-      document.getElementById('openVisible').disabled = activeCategory !== 'dashboard' || !visibleShortcuts.length;
+      document.getElementById('sectionTitle').hidden = activeCategory !== 'dashboard' && !query;
       document.getElementById('welcomePanel').classList.remove('login-welcome');
       document.getElementById('welcomeEyebrow').innerHTML = '<i class="fa-solid fa-torii-gate"></i> MY WORKSPACE TOKYO MIDNIGHT';
       document.getElementById('welcomeTitle').innerHTML = 'Selamat datang, <em>Dhika.</em>';
@@ -2500,11 +2506,6 @@ XPay2070551817786913600828"></textarea>
       document.getElementById('welcomeDescription').textContent = 'Akun dari spreadsheet ditampilkan terkelompok, dapat dicari, disalin, dan dibuka tanpa memenuhi layar.';
       document.getElementById('sealText').textContent = '鍵';
       document.getElementById('sealLabel').textContent = 'KEY';
-      document.getElementById('openVisible').hidden = false;
-      document.getElementById('openVisible').disabled = false;
-      document.querySelector('#openVisible span').textContent = loginLoading ? 'Memuat Data' : 'Muat Ulang';
-      document.querySelector('#openVisible i').className = 'fa-solid ' + (loginLoading ? 'fa-spinner fa-spin' : 'fa-rotate');
-      document.getElementById('activeCount').textContent = loginRecords.length + ' akun tersedia';
 
       const badge = document.getElementById('syncBadge');
       badge.className = 'sync-badge' + (loginError ? ' error' : loginRecords.length ? ' connected' : '');
@@ -2592,7 +2593,6 @@ XPay2070551817786913600828"></textarea>
     searchInput.addEventListener('input', () => { query = searchInput.value; document.getElementById('clearSearch').hidden = !query; render(); });
     document.getElementById('clearSearch').addEventListener('click', () => { searchInput.value = ''; query = ''; document.getElementById('clearSearch').hidden = true; render(); });
     document.getElementById('emptyClear').addEventListener('click', () => { searchInput.value = ''; query = ''; document.getElementById('clearSearch').hidden = true; render(); });
-    document.getElementById('openVisible').addEventListener('click', () => { if (activeCategory === 'login') loadLoginData(); else if (activeCategory === 'dashboard') visibleShortcuts.forEach(openShortcut); });
     document.getElementById('gridView').addEventListener('click', () => { currentView = 'grid'; document.getElementById('gridView').classList.add('active'); document.getElementById('listView').classList.remove('active'); renderCards(); });
     document.getElementById('listView').addEventListener('click', () => { currentView = 'list'; document.getElementById('listView').classList.add('active'); document.getElementById('gridView').classList.remove('active'); renderCards(); });
     document.getElementById('syncBadge').addEventListener('click', loadLoginData);

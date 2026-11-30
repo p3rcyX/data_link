@@ -2082,6 +2082,28 @@ body.login-mode .page-footer {
     transition-duration: 0.01ms !important;
   }
 }
+/* Merapikan judul ganda khusus Data Login dan Harian TO. */
+#loginSection .section-heading .section-kicker,
+#loginSection .section-heading h2,
+#harianTOSection .section-heading .section-kicker,
+#harianTOSection .section-heading h2 {
+  display: none;
+}
+
+body.login-mode #loginSection,
+body.harian-to-mode #harianTOSection {
+  margin-top: 0;
+}
+
+body.login-mode .topbar,
+body.harian-to-mode .topbar {
+  margin-bottom: 12px;
+}
+
+#loginSection .section-heading p,
+#harianTOSection .section-heading p {
+  margin-top: 0;
+}
 </style>
   <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="harian-to/style.css">

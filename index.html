@@ -2107,6 +2107,7 @@ body.harian-to-mode .topbar {
 </style>
   <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="harian-to/style.css">
+  <link rel="stylesheet" href="qris-selisih/style.css">
 </head>
 <body>
   <main class="app-shell">
@@ -2216,6 +2217,85 @@ body.harian-to-mode .topbar {
         </div>
       </section>
 
+      <section class="links-section" id="qrisSelisihSection" hidden aria-label="Qris Selisih">
+<div class="qr-info-box">
+      Tempel kolom ID transaksi dari CSV atau spreadsheet, tanpa header. Setiap baris dianggap sebagai 1 data. Jika data ada di Data 1 tetapi tidak ada di Data 2, maka data tersebut akan muncul di hasil. Begitu juga sebaliknya.
+    </div>
+
+    <div class="qr-grid">
+      <div class="qr-card">
+        <h2>DATA 1</h2>
+        <textarea id="qr-data1" placeholder="Contoh:
+XPay2493693417786912632553
+XPay2602611317786052264157
+XPay2070551817786913600828"></textarea>
+      </div>
+      <div class="qr-card">
+        <h2>DATA 2</h2>
+        <textarea id="qr-data2" placeholder="Contoh:
+XPay2493693417786912632553
+XPay2070551817786913600828"></textarea>
+      </div>
+    </div>
+
+    <div class="qr-provider-bar">
+      <label for="qr-providerFilter">Provider yang dibandingkan</label>
+      <select id="qr-providerFilter">
+        <option value="ALL">Semua Provider (termasuk ID lainnya)</option>
+        <option value="XPay">XPay</option>
+        <option value="KITATRUST">KITATRUST</option>
+        <option value="Angka Acak">Pay2Mih (Angka Acak)</option>
+      </select>
+      <p>Filter diterapkan ke Data 1 dan Data 2 saat menjalankan crosscheck. Tanda kutip dan spasi tepi dibersihkan otomatis.</p>
+      <p id="qr-providerInfo" role="status" aria-live="polite"></p>
+    </div>
+    <div class="qr-toolbar">
+      <button type="button" class="qr-btn-primary" id="qr-run">Jalankan Crosscheck</button>
+      <button type="button" class="qr-btn-success" id="qr-example">Isi Contoh Data</button>
+      <button type="button" class="qr-btn-warning" id="qr-download">Download Hasil CSV</button>
+      <button type="button" class="qr-btn-danger" id="qr-reset">Reset</button>
+    </div>
+
+    <div class="qr-summary">
+      <div class="qr-summary-card"><h3>Total Data 1</h3><div class="qr-number" id="qr-totalData1">0</div></div>
+      <div class="qr-summary-card"><h3>Total Data 2</h3><div class="qr-number" id="qr-totalData2">0</div></div>
+      <div class="qr-summary-card qr-same"><h3>Data Sama</h3><div class="qr-number" id="qr-totalSame">0</div></div>
+      <div class="qr-summary-card qr-different"><h3>Tidak Ada di Data 1</h3><div class="qr-number" id="qr-missingData1">0</div></div>
+      <div class="qr-summary-card qr-missing"><h3>Tidak Ada di Data 2</h3><div class="qr-number" id="qr-missingData2">0</div></div>
+    </div>
+
+    <div class="qr-filter-box">
+      <input type="text" id="qr-searchInput" placeholder="Cari data selisih..." />
+      <select id="qr-statusFilter">
+        <option value="ALL">Semua Status</option>
+        <option value="TIDAK ADA DI DATA 1">Tidak Ada di Data 1</option>
+        <option value="TIDAK ADA DI DATA 2">Tidak Ada di Data 2</option>
+      </select>
+      <select id="qr-sourceFilter">
+        <option value="ALL">Semua Sumber</option>
+        <option value="DATA 1">Data 1</option>
+        <option value="DATA 2">Data 2</option>
+      </select>
+    </div>
+
+    <div class="qr-table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Status Crosscheck</th>
+            <th>Sumber</th>
+            <th>Keterangan</th>
+            <th>Data Selisih</th>
+          </tr>
+        </thead>
+        <tbody id="qr-resultTable">
+          <tr><td colspan="5" class="qr-empty">Belum ada hasil. Silakan jalankan crosscheck.</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+
       <footer class="page-footer"><span>© 2026 HOKIJITU</span><p>MY DASHBOARD</p><span>DESIGNED by percyX</span></footer>
     </section>
   </main>
@@ -2229,6 +2309,7 @@ body.harian-to-mode .topbar {
       { id: 'operations', label: 'Operasional', caption: '5 shortcut', icon: 'fa-building-shield' },
       { id: 'validation', label: 'Validasi', caption: '3 shortcut', icon: 'fa-shield-halved' },
       { id: 'harian-to', label: 'Harian TO', caption: 'Rekap 22 pasaran', icon: 'fa-calculator' },
+      { id: 'qris-selisih', label: 'Qris Selisih', caption: 'Crosscheck deposit', icon: 'fa-code-compare' },
       { id: 'quick', label: 'Quick Open', caption: 'Buka sistem', icon: 'fa-bolt' }
     ];
 
@@ -2477,12 +2558,23 @@ body.harian-to-mode .topbar {
       document.getElementById('pageTitle').textContent = 'Harian TO';
     }
 
+    function renderQrisSelisih() {
+      shortcutSection.hidden = true;
+      loginSection.hidden = true;
+      document.body.classList.remove('login-mode');
+      document.getElementById('pageTitle').textContent = 'Qris Selisih';
+    }
+
     function render() {
       renderNav();
+      const isQrisSelisih = activeCategory === 'qris-selisih';
+      document.getElementById('qrisSelisihSection').hidden = !isQrisSelisih;
+      document.body.classList.toggle('qris-selisih-mode', isQrisSelisih);
       const isHarianTO = activeCategory === 'harian-to';
       document.getElementById('harianTOSection').hidden = !isHarianTO;
       document.body.classList.toggle('harian-to-mode', isHarianTO);
-      if (isHarianTO) renderHarianTO();
+      if (isQrisSelisih) renderQrisSelisih();
+      else if (isHarianTO) renderHarianTO();
       else if (activeCategory === 'login') renderLogin();
       else renderCards();
     }
@@ -2524,5 +2616,6 @@ body.harian-to-mode .topbar {
   <script src="mobile.js"></script>
   <script src="harian-to/converter.js"></script>
   <script src="harian-to/app.js"></script>
+  <script src="qris-selisih/app.js"></script>
 </body>
 </html>

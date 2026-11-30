@@ -2140,7 +2140,7 @@ body.harian-to-mode .topbar {
         <div class="clock-card"><i class="fa-regular fa-clock"></i><div><strong id="liveClock">00:00:00</strong><span>WIB / ICT</span></div></div>
       </header>
 
-      <section class="welcome-panel" id="welcomePanel">
+      <section class="welcome-panel" id="welcomePanel" hidden>
         <div class="welcome-copy">
           <span class="eyebrow" id="welcomeEyebrow"><i class="fa-solid fa-torii-gate"></i> TOKYO MIDNIGHT GOLD</span>
           <h2 id="welcomeTitle">Selamat datang, <em>Dhika.</em></h2>
@@ -2564,6 +2564,8 @@ XPay2070551817786913600828"></textarea>
     }
 
     function render() {
+      // Welcome panel khusus halaman Dashboard.
+      document.getElementById('welcomePanel').hidden = activeCategory !== 'dashboard';
       renderNav();
       const isQrisSelisih = activeCategory === 'qris-selisih';
       document.getElementById('qrisSelisihSection').hidden = !isQrisSelisih;
